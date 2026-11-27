@@ -14,7 +14,7 @@ const createUser = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     sendResPonse(res, {
-      statusCode: 200,
+      statusCode: 409,
       success: true,
       message:
         config.node_env === "development"

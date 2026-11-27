@@ -7,19 +7,20 @@ import { UserRoutes } from "./modules/users/users.route";
 const app: Application = express();
 
 // middleware
+
+// IN BUILT MIDDLEWARE
+app.use(express.json());
+app.use(express.text());
+app.use(express.urlencoded({ extended: true }));
+
+// CUSTOM MIDDLEWARE
 app.use(
   cors({
     origin: ["http://localhost:3000"],
     optionsSuccessStatus: 200,
   }),
 );
-
-// CUSTOM MIDDLEWARE
 app.use(logger);
-
-// IN BUILT MIDDLEWARE
-app.use(express.json());
-app.use(express.text());
 
 // API ROUTES
 app.use("/api/v1/users", UserRoutes);

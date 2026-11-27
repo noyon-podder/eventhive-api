@@ -23,3 +23,5 @@ const createUsrIntoDb = async (payload: IUser) => {
 export const UsersServices = {
   createUsrIntoDb,
 };
+
+// TODO: AMARA EKHON ALL USERS GET KORBO. THEN SEITA "organizer" KHUJBE. TARPOR aUHT MIDDLEWARE HOBE. ZOD E DATA VALIDATION KORTE HOBE
