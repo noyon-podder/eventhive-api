@@ -7,6 +7,7 @@ const globalErrorHandler = (
   res: Response,
   next: NextFunction,
 ) => {
+  //TODO: REMOVE THE ERROR STACK
   console.log(err.stack);
   res.status(500).json({
     success: false,

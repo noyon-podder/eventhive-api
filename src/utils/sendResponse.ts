@@ -1,19 +1,5 @@
 import { Response } from "express";
-
-interface ApiResponse<T> {
-  statusCode: number;
-  success: boolean;
-  message: string;
-  data?: T | null;
-  meta?: Record<string, unknown> | null;
-}
-
-interface SendResponseOptions<T> {
-  success: boolean;
-  message: string;
-  data?: T | null;
-  meta?: Record<string, unknown> | null;
-}
+import { ApiResponse, SendResponseOptions } from "../types";
 
 const sendResPonse = <T>(
   res: Response,
