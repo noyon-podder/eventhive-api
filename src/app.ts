@@ -2,6 +2,7 @@ import express, { Request, Response, Application } from "express";
 import cors from "cors";
 import logger from "./middleware/logger";
 import globalErrorHandler from "./middleware/globalErrorHandler";
+import { UserRoutes } from "./modules/users/users.route";
 
 const app: Application = express();
 
@@ -15,9 +16,13 @@ app.use(
 
 // CUSTOM MIDDLEWARE
 app.use(logger);
+
 // IN BUILT MIDDLEWARE
 app.use(express.json());
 app.use(express.text());
+
+// API ROUTES
+app.use("/api/v1/users", UserRoutes);
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello World!");
