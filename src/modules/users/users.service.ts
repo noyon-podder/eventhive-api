@@ -20,8 +20,14 @@ const createUsrIntoDb = async (payload: IUser) => {
   return result.rows[0];
 };
 
-export const UsersServices = {
-  createUsrIntoDb,
+// gerAllUserInDB services
+const getAllUserInToDB = async () => {
+  const result = await pool.query(`SELECT * FROM users`);
+
+  return result.rows;
 };
 
-// TODO: AMARA EKHON ALL USERS GET KORBO. THEN SEITA "organizer" KHUJBE. TARPOR aUHT MIDDLEWARE HOBE. ZOD E DATA VALIDATION KORTE HOBE
+export const UsersServices = {
+  createUsrIntoDb,
+  getAllUserInToDB,
+};

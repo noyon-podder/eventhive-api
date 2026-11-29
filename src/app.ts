@@ -3,6 +3,7 @@ import cors from "cors";
 import logger from "./middleware/logger";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import { UserRoutes } from "./modules/users/users.route";
+import { AuthRoutes } from "./modules/auth/auth.route";
 
 const app: Application = express();
 
@@ -24,6 +25,7 @@ app.use(logger);
 
 // API ROUTES
 app.use("/api/v1/users", UserRoutes);
+app.use("/api/v1/auth", AuthRoutes);
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello World!");
