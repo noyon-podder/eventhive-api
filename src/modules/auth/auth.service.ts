@@ -23,6 +23,7 @@ const loginUserIntoDB = async (payload: LoginData) => {
   const jwtPayload = {
     id: users.rows[0].id,
     name: users.rows[0].name,
+    email: users.rows[0].email,
     role: users.rows[0].role,
   };
 

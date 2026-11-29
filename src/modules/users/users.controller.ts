@@ -30,6 +30,7 @@ const createUser = async (req: Request, res: Response) => {
 const getAllUser = async (req: Request, res: Response) => {
   try {
     const result = await UsersServices.getAllUserInToDB();
+
     sendResPonse(res, {
       statusCode: 200,
       success: true,
@@ -39,7 +40,7 @@ const getAllUser = async (req: Request, res: Response) => {
   } catch (error: any) {
     sendResPonse(res, {
       statusCode: 409,
-      success: true,
+      success: false,
       message:
         config.node_env === "development"
           ? error.message
