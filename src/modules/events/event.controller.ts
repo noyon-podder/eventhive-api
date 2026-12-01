@@ -5,10 +5,11 @@ import sendResPonse from "../../utils/sendResponse";
 // CREATE A NEW EVENT
 const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await EventServices.createEventIntoDB(req.body);
+    const organizerId = req.user?.id;
+    const result = await EventServices.createEventIntoDB(req.body, organizerId);
 
     sendResPonse(res, {
-      statusCode: 200,
+      statusCode: 201,
       success: true,
       message: "Event Create Successfully",
       data: result,

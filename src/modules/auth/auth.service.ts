@@ -15,7 +15,8 @@ const loginUserIntoDB = async (payload: LoginData) => {
     throw new Error("Invalid Credentials!!");
   }
 
-  const matchPassword = bcrypt.compare(password, users.rows[0].password);
+  // CHECK PASSWORD
+  const matchPassword = await bcrypt.compare(password, users.rows[0].password);
   if (!matchPassword) {
     throw new Error("Password wrong!!");
   }
