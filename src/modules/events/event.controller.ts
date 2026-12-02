@@ -20,6 +20,48 @@ const createEvent = async (req: Request, res: Response, next: NextFunction) => {
 };
 
 // GET ALL EVENTS
+const getAllEvents = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const search = req.query.search as string | undefined;
+    const result = await EventServices.getAllEventsIntoDB(search);
+
+    sendResPonse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Events Retrieved Successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// GET EVENT BY ID
+const getEventById = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const eventId = req.params.id as string;
+    const result = await EventServices.getEventByIdFromDB(eventId);
+
+    sendResPonse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event Retrieved Successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 export const EventControllers = {
   createEvent,
+  getAllEvents,
+  getEventById,
 };

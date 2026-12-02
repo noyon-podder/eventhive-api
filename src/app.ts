@@ -4,7 +4,7 @@ import logger from "./middleware/logger";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import { UserRoutes } from "./modules/users/users.route";
 import { AuthRoutes } from "./modules/auth/auth.route";
-import { EventROutes } from "./modules/events/events.route";
+import { EventRoutes } from "./modules/events/events.route";
 
 const app: Application = express();
 
@@ -27,7 +27,7 @@ app.use(logger);
 // API ROUTES
 app.use("/api/v1/users", UserRoutes);
 app.use("/api/v1/auth", AuthRoutes);
-app.use("/api/v1/events", EventROutes);
+app.use("/api/v1/events", EventRoutes);
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello World!");

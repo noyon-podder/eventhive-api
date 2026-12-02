@@ -30,6 +30,40 @@ const createEventIntoDB = async (
   return result.rows[0];
 };
 
+// GET ALL EVENTS FROM DATABASE and search event by title, category, description, location, date
+const getAllEventsIntoDB = async (search?: string) => {
+  const term = search?.trim();
+  if (term) {
+    const escaped = term.replace(/[\\%_]/g, "\\$&");
+    const result = await pool.query(
+      `
+        SELECT * FROM events WHERE title ILIKE $1 OR category ILIKE $1 OR description ILIKE $1 OR location ILIKE $1 ORDER BY created_at DESC, id DESC
+      `,
+      [`%${escaped}%`],
+    );
+    return result.rows;
+  }
+  const result = await pool.query(`
+    SELECT * FROM events ORDER BY created_at DESC, id DESC
+  `);
+
+  return result.rows;
+};
+
+// GET EVENT BY ID FROM DATABASE
+const getEventByIdFromDB = async (eventId: string) => {
+  const result = await pool.query(
+    `
+      SELECT * FROM events WHERE id = $1
+    `,
+    [eventId],
+  );
+
+  return result.rows[0];
+};
+
 export const EventServices = {
   createEventIntoDB,
+  getAllEventsIntoDB,
+  getEventByIdFromDB,
 };
