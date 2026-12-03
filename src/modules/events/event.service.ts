@@ -138,11 +138,45 @@ const updateEventIntoDB = async (
   }
 };
 
+// DELETE EVENT BY ID FROM DATABASE
+const deleteEventFromDB = async (eventId: number, organizerId: number) => {
+  try {
+    await pool.query("BEGIN");
+
+    const existingEventResult = await pool.query(
+      `
+        SELECT * FROM events WHERE id = $1
+      `,
+      [eventId],
+    );
+
+    if (existingEventResult.rowCount === 0) {
+      await pool.query("ROLLBACK");
+      throw new Error("Event not found");
+    }
+
+    if (existingEventResult.rows[0].organizer_id !== organizerId) {
+      throw new Error("You are not allowed to delete this event");
+    }
+
+    await pool.query(
+      `
+        DELETE FROM events WHERE id = $1 AND organizer_id = $2
+      `,
+      [eventId, organizerId],
+    );
+
+    await pool.query("COMMIT");
+  } catch (error) {
+    await pool.query("ROLLBACK");
+    throw error;
+  }
+};
+
 export const EventServices = {
   createEventIntoDB,
   getAllEventsIntoDB,
   getEventByIdFromDB,
   updateEventIntoDB,
+  deleteEventFromDB,
 };
-
-// TODO bookings table e tickets_booked column add korte hobe, jate available_seats calculate kora jai er jonno event services e updateEventIntoDB function e available_seats calculate kora jai. tai age ei function e available_seats calculate kora hobe, jate total_seats update korar somoy available_seats update kora jai.

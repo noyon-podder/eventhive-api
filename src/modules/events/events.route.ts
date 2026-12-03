@@ -25,10 +25,6 @@ router.patch(
   validateRequest(updateEventSchema),
   EventControllers.updateEvent,
 );
+
+router.delete("/:id", auth(ROLES.ORGANIZER), EventControllers.deleteEvent);
 export const EventRoutes = router;
-
-// {
-//    "email": "admin@gmail.com",
-//   "password": "123456789"
-
-// }
