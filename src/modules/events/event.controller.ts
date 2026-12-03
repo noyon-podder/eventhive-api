@@ -60,8 +60,42 @@ const getEventById = async (
     next(error);
   }
 };
+
+// UPDATE EVENT BY ID
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const eventId = Number(req.params.id);
+    if (!Number.isInteger(eventId) || eventId <= 0) {
+      sendResPonse(res, {
+        statusCode: 400,
+        success: false,
+        message: "Invalid event id",
+      });
+      return;
+    }
+
+    const organizerId = req.user?.id;
+
+    console.log({ eventId, organizerId, body: req.body });
+    const result = await EventServices.updateEventIntoDB(
+      eventId,
+      req.body,
+      organizerId,
+    );
+
+    sendResPonse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event Updated Successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 export const EventControllers = {
   createEvent,
   getAllEvents,
   getEventById,
+  updateEvent,
 };

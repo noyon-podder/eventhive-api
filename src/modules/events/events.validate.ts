@@ -43,4 +43,31 @@ export const createEventSchema = z.object({
     }),
 });
 
+export const updateEventSchema = z
+  .object({
+    title: z.string().trim().min(1, "Title cannot be empty"),
+    description: z.string().trim().min(1, "Description cannot be empty"),
+    category: z.string().trim().min(1, "Category cannot be empty"),
+    date: z
+      .string()
+      .refine((v) => !Number.isNaN(Date.parse(v)), "Invalid date format"),
+    location: z.string().trim().min(1, "Location cannot be empty"),
+    total_seats: z
+      .number()
+      .int("total_seats must be an integer")
+      .positive("total_seats must be greater than 0"),
+    price: z
+      .number()
+      .min(0, "price cannot be negative")
+      .refine(
+        (v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6,
+        "price can have at most 2 decimal places",
+      ),
+  })
+  .partial()
+  .refine((data) => Object.values(data).some((v) => v !== undefined), {
+    message: "At least one field is required",
+  });
+
 export type CreateEventPayload = z.infer<typeof createEventSchema>;
+export type UpdateEventPayload = z.infer<typeof updateEventSchema>;

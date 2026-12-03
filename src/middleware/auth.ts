@@ -11,7 +11,7 @@ const auth = (...roles: Role[]) => {
       const header = req.headers.authorization?.trim();
 
       if (!header) {
-        sendResPonse(res, {
+        return sendResPonse(res, {
           statusCode: 401,
           success: false,
           message: "Unauthorize user",
@@ -20,7 +20,7 @@ const auth = (...roles: Role[]) => {
 
       const token = header?.startsWith("Bearer") ? header?.slice(7) : header;
       if (!token) {
-        sendResPonse(res, {
+        return sendResPonse(res, {
           statusCode: 401,
           success: false,
           message: "Unauthorize user",
@@ -39,7 +39,7 @@ const auth = (...roles: Role[]) => {
       ]);
 
       if (user.rowCount === 0) {
-        sendResPonse(res, {
+        return sendResPonse(res, {
           statusCode: 404,
           success: false,
           message: "User not found",
@@ -49,7 +49,7 @@ const auth = (...roles: Role[]) => {
 
       // CHECK THE USER ROLE IS MATCH
       if (roles.length && !roles.includes(userRole)) {
-        sendResPonse(res, {
+        return sendResPonse(res, {
           statusCode: 403,
           success: false,
           message: "Forbidden Access!",
