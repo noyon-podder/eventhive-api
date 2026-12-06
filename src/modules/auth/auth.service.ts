@@ -3,6 +3,7 @@ import { pool } from "../../db";
 import { LoginData } from "./auth.type";
 import jwt from "jsonwebtoken";
 import config from "../../config";
+import AppError from "../../errors/AppError";
 
 const loginUserIntoDB = async (payload: LoginData) => {
   const { email, password } = payload;
@@ -12,13 +13,13 @@ const loginUserIntoDB = async (payload: LoginData) => {
   const users = await pool.query(`SELECT * FROM users WHERE email=$1`, [email]);
 
   if (users.rowCount === 0) {
-    throw new Error("Invalid Credentials!!");
+    throw new AppError(401, "Invalid Credentials!!");
   }
 
   // CHECK PASSWORD
   const matchPassword = await bcrypt.compare(password, users.rows[0].password);
   if (!matchPassword) {
-    throw new Error("Password wrong!!");
+    throw new AppError(401, "Password wrong!!");
   }
 
   const jwtPayload = {

@@ -1,4 +1,5 @@
 import { pool } from "../../db";
+import AppError from "../../errors/AppError";
 import { UPDATABLE_FIELDS } from "./event.constant";
 import { CreateEventPayload } from "./event.type";
 
@@ -74,17 +75,17 @@ const updateEventIntoDB = async (
 
     const existingEventResult = await pool.query(
       `
-        SELECT * FROM events WHERE id = $1 AND organizer_id = $2
+        SELECT * FROM events WHERE id = $1
       `,
-      [eventId, organizerId],
+      [eventId],
     );
 
     if (existingEventResult.rowCount === 0) {
       await pool.query("ROLLBACK");
-      throw new Error("Event not found or you are not the organizer");
+      throw new AppError(404, "Event not found ");
     }
     if (existingEventResult.rows[0].organizer_id !== organizerId) {
-      throw new Error("You are not allowed to update this event");
+      throw new AppError(403, "You are not allowed to update this event");
     }
 
     const setClauses: string[] = [];
@@ -109,7 +110,8 @@ const updateEventIntoDB = async (
       const newAvailable = payload.total_seats - sold;
 
       if (newAvailable < 0) {
-        throw new Error(
+        throw new AppError(
+          400,
           `total_seats cannot be less than tickets already sold (${sold})`,
         );
       }
@@ -152,11 +154,11 @@ const deleteEventFromDB = async (eventId: number, organizerId: number) => {
 
     if (existingEventResult.rowCount === 0) {
       await pool.query("ROLLBACK");
-      throw new Error("Event not found");
+      throw new AppError(404, "Event not found");
     }
 
     if (existingEventResult.rows[0].organizer_id !== organizerId) {
-      throw new Error("You are not allowed to delete this event");
+      throw new AppError(403, "You are not allowed to delete this event");
     }
 
     await pool.query(
