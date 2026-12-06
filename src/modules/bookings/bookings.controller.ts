@@ -43,6 +43,22 @@ const getMyBookings = async (
   }
 };
 
+// CANCEL BOOKINGS
+const cancelBooking = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const id = Number(req.params?.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new Error("Invalid booking ID");
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const BookingController = {
   createEventBooking,
   getMyBookings,

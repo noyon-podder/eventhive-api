@@ -17,4 +17,6 @@ router.get(
   BookingController.getMyBookings,
 );
 
+router.patch("/:id/cancel", auth(ROLES.ATTENDEE, ROLES.ORGANIZER));
+
 export const BookingRoutes = router;

@@ -6,6 +6,7 @@ import { UserRoutes } from "./modules/users/users.route";
 import { AuthRoutes } from "./modules/auth/auth.route";
 import { EventRoutes } from "./modules/events/events.route";
 import { BookingRoutes } from "./modules/bookings/bookings.route";
+import notFoundErrorHandler from "./middleware/notfountRoute";
 
 const app: Application = express();
 
@@ -34,6 +35,9 @@ app.use("/api/v1/bookings", BookingRoutes);
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello World!");
 });
+
+// NOT FOUND ROUTE HANDLER
+app.use(notFoundErrorHandler);
 
 // GLOBAL ERROR HANDLER
 app.use(globalErrorHandler);

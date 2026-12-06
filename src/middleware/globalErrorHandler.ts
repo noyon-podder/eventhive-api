@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import config from "../config";
+import { TErrorSources } from "../types/error";
+import AppError from "../errors/AppError";
 
 const globalErrorHandler = (
   err: any,
@@ -7,12 +9,32 @@ const globalErrorHandler = (
   res: Response,
   next: NextFunction,
 ) => {
-  //TODO: REMOVE THE ERROR STACK
-  console.log(err.stack);
-  res.status(500).json({
+  //setting default values
+  let statusCode = 500;
+  let message = "Something went wrong!";
+  let errorSources: TErrorSources = [
+    {
+      path: "",
+      message: "Something went wrong",
+    },
+  ];
+
+  if (err instanceof AppError) {
+    statusCode = err?.statusCode;
+    message = err.message;
+    errorSources = [
+      {
+        path: "",
+        message: err?.message,
+      },
+    ];
+  }
+  return res.status(statusCode).json({
     success: false,
-    message: err.message || "Internal server Error",
-    stack: config.node_env === "development" ? err.stack : "",
+    message,
+    errorSources,
+    err: config.node_env === "development" ? err : "",
+    stack: config.node_env === "development" ? err?.stack : null,
   });
 
   next();
