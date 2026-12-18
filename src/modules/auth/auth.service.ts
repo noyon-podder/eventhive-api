@@ -1,14 +1,16 @@
 import bcrypt from "bcryptjs";
 import { pool } from "../../db";
 import { LoginData } from "./auth.type";
-import jwt from "jsonwebtoken";
+import jwt, { SignOptions } from "jsonwebtoken";
 import config from "../../config";
 import AppError from "../../errors/AppError";
 
 const loginUserIntoDB = async (payload: LoginData) => {
   const { email, password } = payload;
 
-  console.log({ payload });
+  const options: SignOptions = {
+    expiresIn: config.access_token_expires_in as SignOptions["expiresIn"],
+  };
 
   const users = await pool.query(`SELECT * FROM users WHERE email=$1`, [email]);
 
@@ -29,9 +31,11 @@ const loginUserIntoDB = async (payload: LoginData) => {
     role: users.rows[0].role,
   };
 
-  const accessToken = jwt.sign(jwtPayload, config.access_token as string, {
-    expiresIn: "1d",
-  });
+  const accessToken = jwt.sign(
+    jwtPayload,
+    config.access_token as string,
+    options,
+  );
 
   delete users.rows[0].password;
 
