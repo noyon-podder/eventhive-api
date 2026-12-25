@@ -9,7 +9,9 @@ const loginUserIntoDB = async (payload: LoginData) => {
   const { email, password } = payload;
 
   const options: SignOptions = {
-    expiresIn: config.access_token_expires_in as SignOptions["expiresIn"],
+    expiresIn: config.access_token_expires_in as NonNullable<
+      SignOptions["expiresIn"]
+    >,
   };
 
   const users = await pool.query(`SELECT * FROM users WHERE email=$1`, [email]);
